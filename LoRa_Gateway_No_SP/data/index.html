@@ -1,0 +1,159 @@
+<!DOCTYPE HTML><html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <title>NMD LoRa Gateway</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+    }
+    header {
+      padding: 5vh 0;
+      padding-top: 2.5vh;
+      position: relative;
+      overflow: hidden;
+      background-image: url(winter.jpg);
+      background-size: cover;
+      height: 250px;
+    }
+    h2 {
+      font-size: 5.0vh;
+      z-index: 15;
+    }
+    p { font-size: 1.2rem; }
+    .units { font-size: 1.2rem; }
+    .readings { font-size: 2.0rem; }
+    .logo {
+    	position: absolute;
+    	top: 1vh;
+    	left: 1vh;
+    	z-index: 10;
+    	width: 25.0vh;
+    }
+    .text-container {
+    	position: relative;
+    	z-index: 5;
+    	background-color: rgba(255, 255, 255, 0.5);
+    	padding-left: 1.5vh;
+    	padding-right: 1.5vh;
+    	margin-top: .1vh;
+    	border-radius: 3vh;
+    	text-align: left;
+    	display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  	<img src= "logo.png" alt="Logo" class="logo">
+    <h2>Sensor Dashboard</h2>
+    <p>
+	    <div class="text-container">
+		    <p>
+		    <i class="fas fa-wind" style="color:#059e8a;"></i><strong> Air Quality Sensor<br/></strong>
+		    Last received packet: <span id="airTimestamp">%AIRTIMESTAMP%</span><br/>
+		    LoRa RSSI: <span id="airRssi">%AIRRSSI%</span>
+			</p>
+		</div>
+	</p>
+	<p>
+	    <div class="text-container">
+			<p>
+			<i class="fas fa-hand-holding-droplet" style="color:#00add6;"></i><strong> Water Quality Sensor<br/></strong>
+			Last received packet: <span id="waterTimestamp">%WATERTIMESTAMP%</span><br>
+			LoRa RSSI: <span id="waterRssi">%WATERRSSI%</span>
+			</p>
+		</div>
+	</p>
+	<p>
+	    <div class="text-container">
+			<p>
+			<i class="fas fa-hand-holding-droplet" style="color:#00add6;"></i><strong> Soil Quality Sensor<br/></strong>
+			Last received packet: <span id="soilTimestamp">%SOILTIMESTAMP%</span><br/>
+			LoRa RSSI: <span id="soilRssi">%SOILRSSI%</span>
+			</p>
+		</div>
+	</p>
+  </header>
+<main>
+  <div class="text-container" style="background-color: rgba(0, 0, 0, 0.25);display: inline-table; margin: 1vh; text-align: center;">
+  	  <h3>
+	  	  <i class="fas fa-wind"></i> Air Quality Parameters
+  	  </h3>
+	  <p>
+		  <i class="fas fa-thermometer-half" style="color:#ff0000;"></i> Temperature: <span id="airTemperature" class="readings">%ATEMPERATURE%</span>
+		  <sup>&deg;C</sup>
+	  </p>
+	  <p>
+		  <i class="fas fa-tint" style="color:#00add6;"></i> Humidity: <span id="airHumidity" class="readings">%AHUMIDITY%</span>
+		  <sup>&#37;</sup>
+	  </p>
+	  <p>
+		  <i class="fas fa-fan" style="color:#507963;"></i> Air Quality Index: <span id="airQI" class="readings">%AIRQI%</span>
+	  </p>
+	  <p>
+	    <i class="fas fa-spray-can-sparkles" style="color:#507963;"></i> Air TVOC: <span id="airTVOC" class="readings">%AIRTVOC%</span>
+	    <sup>ppb</sup>
+	  </p>
+	  <p>
+	    <i class="fas fa-angle-double-down" style="color:#e8c14d;"></i> Air ECO2: <span id="airECO2" class="readings">%AIRECO2%</span>
+	    <sup>ppm</sup>
+	  </p>
+  </div>
+  <div class="text-container" style="background-color: rgba(0, 0, 0, 0.25);display: inline-table; margin: 1vh; text-align: center;">
+  	  <h3>
+	  	  <i class="fas fa-hand-holding-droplet"></i> Water Quality Parameters
+  	  </h3>
+	  <p>
+		  <i class="fas fa-thermometer-half" style="color:#ff0000;"></i> Temperature: <span id="waterTemperature" class="readings">%WTEMPERATURE%</span>
+		  <sup>&deg;C</sup>
+	  </p>
+	  <p>
+		  <i class="fas fa-tint" style="color:#00add6;"></i> Turbidity Index: <span id="waterTI" class="readings">%TURBIDITY%</span>
+	  </p>
+	  <p>
+	    <i class="fas fa-star-of-life" style="color:#507963;"></i> pH Measure: <span id="waterAcidity" class="readings">%ACIDITY%</span>
+	    <sup>pH</sup>
+	  </p>
+  </div>
+  <div class="text-container" style="background-color: rgba(0, 0, 0, 0.25);display: inline-table; margin: 1vh; text-align: center;">
+  	  <h3>
+	  	  <i class="fas fa-hand-holding-droplet"></i> Soil Quality Parameters
+  	  </h3>
+	  <p>
+		  <i class="fas fa-thermometer-half" style="color:#ff0000;"></i> Nitrogen: <span id="soilN" class="readings">%SOILN%</span>
+		  <sup>mg/kg</sup>
+	  </p>
+	  <p>
+		  <i class="fas fa-tint" style="color:#00add6;"></i> Phosphorus: <span id="soilP" class="readings">%SOILP%</span>
+		  <sup>mg/kg</sup>
+	  </p>
+	  <p>
+	    <i class="fas fa-star-of-life" style="color:#507963;"></i> Potassium: <span id="soilK" class="readings">%SOILK%</span>
+	    <sup>mg/kg</sup>
+	  </p>
+  </div>
+</main>
+<script>
+setInterval(updateValues, 10000);
+
+function updateValues() {
+  const values = ["airTemperature", "airHumidity", "airQI", "airTVOC", "airECO2", "airRssi", "airTimestamp", "waterAcidity", "waterTI", "waterTemperature", "waterRssi", "waterTimestamp", "soilN", "soilP", "soilK", "soilRssi", "soilTimestamp"];
+  values.forEach(value => {
+    var xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function() {
+      if (this.readyState == 4 && this.status == 200) {
+        document.getElementById(value).innerHTML = this.responseText;
+      }
+    };
+    xhttp.open("GET", "/" + value, true);
+    xhttp.send();
+  });
+}
+</script>
+</body>
+</html>
